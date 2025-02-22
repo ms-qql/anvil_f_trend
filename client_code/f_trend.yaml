@@ -1,5 +1,15 @@
 components:
-- layout_properties: {slot: default}
+- components:
+  - components:
+    - layout_properties: {full_width_row: true, grid_position: 'JAMBZX,HJLLZY'}
+      name: price_plot
+      properties: {}
+      type: Plot
+    layout_properties: {full_width_row: true, grid_position: 'SQAXRV,SYUHOF'}
+    name: column_panel_1
+    properties: {}
+    type: ColumnPanel
+  layout_properties: {slot: default}
   name: content_panel
   properties: {}
   type: ColumnPanel
@@ -7,6 +17,52 @@ components:
   name: navbar_links
   properties: {}
   type: FlowPanel
+- components:
+  - layout_properties: {grid_position: 'EOLRAC,UHHLBC'}
+    name: label_1
+    properties: {bold: true, text: Menu}
+    type: Label
+  - layout_properties: {grid_position: 'ONAXUT,RZYZOX'}
+    name: label_2
+    properties: {bold: false, text: Start date (day/month/year)}
+    type: Label
+  - layout_properties: {grid_position: 'ONAXUT,BXMDAK'}
+    name: start_day_drop_down
+    properties: {include_placeholder: true, placeholder: '1'}
+    type: DropDown
+  - layout_properties: {grid_position: 'ONAXUT,XPPQGQ'}
+    name: start_month_drop_down
+    properties: {include_placeholder: true, placeholder: '1'}
+    type: DropDown
+  - layout_properties: {grid_position: 'ONAXUT,FPGNEC'}
+    name: start_year_drop_down
+    properties: {include_placeholder: true, placeholder: '2019'}
+    type: DropDown
+  - event_bindings: {click: graphs_button_click}
+    layout_properties: {grid_position: 'TJRQRR,RVVTMB'}
+    name: graphs_button
+    properties: {align: full, role: primary-color, text: Update Graphs}
+    type: Button
+  - layout_properties: {grid_position: 'KJPQZD,UNEJJK'}
+    name: label_3
+    properties: {text: Asset}
+    type: Label
+  - layout_properties: {grid_position: 'KJPQZD,EDZACE'}
+    name: asset_drop_down
+    properties: {include_placeholder: true, placeholder: ETH}
+    type: DropDown
+  - layout_properties: {full_width_row: false, grid_position: 'CSCXPY,EMTMFD'}
+    name: data_file_loader
+    properties: {text: Upload Data}
+    type: FileLoader
+  - layout_properties: {grid_position: 'CSCXPY,NQNHEK'}
+    name: convert_tv_trades
+    properties: {text: Convert Trades}
+    type: FileLoader
+  layout_properties: {slot: left-nav}
+  name: column_panel_2
+  properties: {}
+  type: ColumnPanel
 container:
   properties: {html: '@theme:standard-page.html'}
   type: HtmlTemplate

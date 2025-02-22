@@ -12,10 +12,7 @@ from psycopg2.extensions import register_adapter, AsIs
 psycopg2.extensions.register_adapter(np.int64, psycopg2._psycopg.AsIs)
 from datetime import datetime, timedelta, timezone
 
-
 from . import date_time
-
-load_dotenv()
 
 
 # This module follows the CRUD (Create, Read, Update, Delete) structure

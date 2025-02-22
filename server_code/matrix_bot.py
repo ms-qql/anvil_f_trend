@@ -16,8 +16,8 @@ from . import datatable
 from . import bitget
 
 ######## Main  ############################################################################################################
-#webhook_passphrase = 'E@syRider10-B0t-externa1'
-webhook_passphrase = anvil.secrets.get_secret('ER_WEBHOOK_PASSPHRASE')
+
+webhook_passphrase = anvil.secrets.get_secret('FTREND_WEBHOOK_PASSPHRASE')
 user_list = [(user['user']) for user in app_tables.user_invests.search()]
 
 # ----------------------------- Own support functions -------------------------------------------------------------
@@ -122,7 +122,7 @@ def internet_stream(**response):
         trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade
         #invest_ratio_long = datatable.read_invest_ratio_long(user) # Read user specific invest ratios for longs
         # Open new Longs
-        send_a_message('Golden Gate new Long','GG Bot executed new Long!')          
+        send_a_message('F-Trend new Long','F-Trend Bot executed new Long!')          
         trigger_open_trade(exchange_list, asset, user, 'long')
       
       elif short_trigger == True:
@@ -130,7 +130,7 @@ def internet_stream(**response):
         trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade
         #invest_ratio_long = datatable.read_invest_ratio_long(user) # Read user specific invest ratios for longs
         # Open new Shorts
-        send_a_message('Golden Gate new Short','GG Bot executed new Short!')          
+        send_a_message('F-Trend new Short','F-Trend Bot executed new Short!')          
         #trigger_open_trade(exchange_list, asset, user, 'short')
         
       elif close_long_trigger == True: 
@@ -138,7 +138,7 @@ def internet_stream(**response):
         trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade   
         #invest_ratio_short = datatable.read_invest_ratio_short(user) # Read user specific invest ratios for longs    
         if trade_status > 0:        
-          send_a_message('Golden Gate Close','GG Bot closed existing Longs!')              
+          send_a_message('F-Trend Close','F-Trend Bot closed existing Longs!')              
           #trigger_close_trade(exchange_list, asset, user, 'short')          
         else:
           print('Close order in wrong direction - no action')          
@@ -148,7 +148,7 @@ def internet_stream(**response):
         trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade   
         #invest_ratio_short = datatable.read_invest_ratio_short(user) # Read user specific invest ratios for longs  
         if trade_status < 0:
-          send_a_message('Golden Gate Close','GG Bot closed existing Shorts!')              
+          send_a_message('F-Trend Close','F-Trend Bot closed existing Shorts!')              
           #trigger_close_trade(exchange_list, asset, user, 'long')  
         else:
           print('Close order in wrong direction - no action')

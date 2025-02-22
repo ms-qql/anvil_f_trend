@@ -84,13 +84,13 @@ class f_trend(f_trendTemplate):
     asset_selected = self.get_asset() 
     table_name = asset_selected + '_4h'     
     print(f'Upload price data to {table_name}')
-    #anvil.server.call('store_price_table',file, table_name) # BTC   
-    anvil.server.call('store_table',file, table_name, asset_selected) # BTC   
+    anvil.server.call('store_price_table',file, table_name) # BTC   
+    #anvil.server.call('store_table',file, table_name, asset_selected) # BTC   
 
   def convert_tv_trades_change(self, file, **event_args):
     """This method is called when a new file is loaded into this FileLoader"""
     asset_selected = self.get_asset() 
-    table_name =  'f_trend_trades_4h_' + asset_selected      
-    print(f'Convert trades for {table_name}')    
-    #anvil.server.call('convert_trade_table',file, table_name) # F_Trend 
+    #table_name =  'f_trend_trades_4h_' + asset_selected      
+    #print(f'Convert trades for {table_name}')    
+    anvil.server.call('store_table',file, 'f_trend_4h_trades', asset_selected) # F_Trend 
     

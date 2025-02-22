@@ -155,3 +155,11 @@ def date_yesterday():
     yesterday_str = yesterday.strftime("%Y-%m-%d")
     return yesterday_str
   
+def round_time_to_nearest_hour(df):
+    # Convert time column to datetime if it's not already
+    df['time'] = pd.to_datetime(df['time'])
+    # Round up to the nearest hour
+    df['time'] = df['time'].dt.round('H')
+    # Convert back to string format
+    df['time'] = df['time'].dt.strftime('%Y-%m-%d %H:%M')
+    return df

@@ -418,8 +418,10 @@ def store_table(file, table_name_in, asset):
   # adapt table_name for selected asset
   if asset.lower() == 'btc':
     table_name = table_name_in
-  else:
+  elif 'f_trend' in asset.lower():
     table_name = table_name_in + '_' + asset
+  else:
+    table_name = table_name_in    
   print('Table name: ', table_name)
 
   with anvil.media.TempFile(file) as file_name:

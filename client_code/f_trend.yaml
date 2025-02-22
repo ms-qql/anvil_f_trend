@@ -51,11 +51,13 @@ components:
     name: asset_drop_down
     properties: {include_placeholder: true, placeholder: ETH}
     type: DropDown
-  - layout_properties: {full_width_row: false, grid_position: 'CSCXPY,EMTMFD'}
+  - event_bindings: {change: data_file_loader_change}
+    layout_properties: {full_width_row: false, grid_position: 'CSCXPY,EMTMFD'}
     name: data_file_loader
     properties: {text: Upload Data}
     type: FileLoader
-  - layout_properties: {grid_position: 'CSCXPY,NQNHEK'}
+  - event_bindings: {change: convert_tv_trades_change}
+    layout_properties: {grid_position: 'CSCXPY,NQNHEK'}
     name: convert_tv_trades
     properties: {text: Convert Trades}
     type: FileLoader

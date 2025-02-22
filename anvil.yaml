@@ -1,0 +1,132 @@
+allow_embedding: false
+correct_dependency_ids: {}
+db_schema:
+  trade_execution:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 109}
+      name: user
+      type: string
+    - admin_ui: {order: 1, width: 125}
+      name: asset
+      type: string
+    - admin_ui: {order: 2, width: 160}
+      name: price
+      type: number
+    - admin_ui: {order: 3, width: 157}
+      name: target_pos
+      type: number
+    - admin_ui: {order: 4, width: 154}
+      name: current_pos
+      type: number
+    - admin_ui: {order: 5, width: 152}
+      name: trade_direction
+      type: string
+    - admin_ui: {order: 6, width: 200}
+      name: market_order
+      type: bool
+    - admin_ui: {order: 7, width: 200}
+      name: trail_stop
+      type: number
+    - admin_ui: {order: 8, width: 200}
+      name: subaccount
+      type: string
+    server: full
+    title: trade_execution
+  trade_execution_open:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 128}
+      name: user
+      type: string
+    - admin_ui: {order: 1, width: 134}
+      name: asset
+      type: string
+    - admin_ui: {order: 2, width: 151}
+      name: price
+      type: number
+    - admin_ui: {order: 3, width: 167}
+      name: target_pos
+      type: number
+    - admin_ui: {order: 4, width: 153}
+      name: current_pos
+      type: number
+    - admin_ui: {order: 5, width: 200}
+      name: trade_direction
+      type: string
+    - admin_ui: {order: 6, width: 200}
+      name: market_order
+      type: bool
+    - admin_ui: {order: 7, width: 200}
+      name: trail_stop
+      type: number
+    server: full
+    title: trade_execution_open
+  trade_status:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: user
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: in_trade_btc
+      type: number
+    server: full
+    title: trade_status
+  user_invests:
+    client: none
+    columns:
+    - admin_ui: {order: 0, width: 200}
+      name: user
+      type: string
+    - admin_ui: {order: 1, width: 200}
+      name: invest_long
+      type: number
+    - admin_ui: {order: 2, width: 200}
+      name: invest_short
+      type: number
+    - admin_ui: {order: 3, width: 200}
+      name: bitget
+      type: bool
+    - admin_ui: {order: 4, width: 200}
+      name: bitmex
+      type: bool
+    - admin_ui: {order: 5, width: 200}
+      name: okx
+      type: bool
+    server: full
+    title: user_invests
+dependencies: []
+metadata: {}
+name: Clone of Clone of HTTP APIs Quickstart
+package_name: HTTPQuickstart
+renamed: true
+runtime_options:
+  client_version: '3'
+  server_spec: {base: python310-standard}
+  server_version: python3-sandbox
+  version: 2
+secrets:
+  BITGET_ER_USER1_API_KEY:
+    type: secret
+    value: {NE4VTW6UY5LHXNHM: ifo2tYQDrxIAPAl6SsXloaWWCm22vpvvInJ5TcASciO58jB9b8QAidyeoa7Z21eT0P7PABopYdPffq5Os33b7N8WWmZjhga0fPt70xLwnUOvNiV6Whssg+0d7/bw6m02BLOO3DdZz3WAQMqUQqXK3Gvo3KsRKN0j/6HfxEz+oxfKIA==}
+  BITGET_ER_USER1_API_SECRET:
+    type: secret
+    value: {NE4VTW6UY5LHXNHM: v9V8E4ntTilvlotPjx3tfLx1+iTvg9yKZyoS6I+qAzFQ+cd1ZyzuckNTl3RL+H7zJ9Yp2R1sHeHs5JSO2tv8VvbQSXtSNb0bBne7q9vpOLClH60KBBlMdTyOlAdDiexoE0CKDaLV33KI9uNg7GxXljupkeuNc802WKe0es+4d9ezHJA/BCZ7bJQZIt99kYsCjkgfl4gATQ4sWlheYmb/}
+  BITGET_ER_USER1_PASSPHRASE:
+    type: secret
+    value: {NE4VTW6UY5LHXNHM: 5mLLCxe/d8RnZ/F8iwN+9UFL3AFOW/RI+8IemRLzDEejfUjxLW2e6s2/FFP8ffQy2l4nFPmDTtE2zyD0Y0/8IIJgioOYlNofKRYVJJR6zkz2rdUYKjPIHNJz+bIZQArPfiu6ATd7wEgk/ZXxga92tPA=}
+  BOT_DB_URL:
+    type: secret
+    value: {NE4VTW6UY5LHXNHM: MxfXdxWGkJ1wcdt+UZ0ig0xLoXOGpvkoBZkc8tly9bkjDyIcwJBu+uejR+UhH5+n4+nmRFmSWAqNOiLP33E31foGLtv3Ir2Yx/redIVEhjCWTAWiHtd4K4Ht9QZfp4ihZjLQLKOx+yE4VgsrOoiCuVMDAA7ucKJFBvoZIblbG/ZFoz6aEwSWqrp/97uWDXIT+W8pi8pwJasKLjDEIxa4rcK09TYkTciAZNN/8sRhuDf3dtHFn9qsU57IKUYm4l99xVSjf2dA5RvA763Su+KID8mZoIjP+Ztb0jUUVIk8Fg6w}
+  ER_WEBHOOK_PASSPHRASE:
+    type: secret
+    value: {NE4VTW6UY5LHXNHM: W5j+QW2nXgWHlq6ye9OM+NspFQoP02y/8+lYQ5jf2RYkoYan7j/WI1n2TSPnCsgA1fR7xIy8nsjdIi7yGvYZex4uP8PftwetfdCovrifiiqAGlyntvt4gsnoPtUZU5L5kwQ3dOhgjosDQBGHIrEGqg8h0F7S2TU=}
+services:
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/tables.yml
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/anvil/secrets.yml
+startup_form: Form1

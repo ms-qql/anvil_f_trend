@@ -1,0 +1,2 @@
+psycopg2==2.9.10
+python-bitget==1.0.8

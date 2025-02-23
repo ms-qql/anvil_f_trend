@@ -139,7 +139,7 @@ def internet_stream(**response):
         #invest_ratio_short = datatable.read_invest_ratio_short(user) # Read user specific invest ratios for longs    
         if trade_status > 0:        
           send_a_message('F-Trend Close','F-Trend Bot closed existing Longs!')              
-          #trigger_close_trade(exchange_list, asset, user, 'short')          
+          trigger_close_trade(exchange_list, asset, user, 'short')          
         else:
           print('Close order in wrong direction - no action')          
         

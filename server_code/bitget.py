@@ -77,7 +77,7 @@ class trade_bitget():
         #print('API Data: ', user, api_user) 
         return api_user
   
-    def write_table_close_signal(self, user, asset, direction):
+    def write_table_close_signal_bitget(self, user, asset, direction):
       asset_perp = asset + 'PERP'
       subaccount = 'bitget'
       index_price = float(self.get_price_asset_bitget(asset_perp))

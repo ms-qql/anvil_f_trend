@@ -55,6 +55,10 @@ def read_invest_ratio_long(user):
 def read_invest_ratio_short(user):
   status = app_tables.user_invests.search(user=user)[0]
   return float(status['invest_short']) 
+  
+def read_take_profit_ratio(user):
+  status = app_tables.user_invests.search(user=user)[0]
+  return float(status['take_profit_ratio'])
 
 def read_sl(asset):
   status = app_tables.risk_mgmt.search(asset=asset)[0]

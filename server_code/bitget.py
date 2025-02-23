@@ -188,7 +188,7 @@ class trade_bitget():
 
     @anvil.server.callable
     def auto_execute_orders_bitget(self, user):
-      print('Auto Execute Bitget Orders!', user)
+      #print('Auto Execute Bitget Orders!', user)
       api_data = self.read_api_key_secret_bitget(user)
       client = Client(api_data['api_key'], api_data['api_secret'], api_data['passphrase'], use_server_time=False)  
       #print(dir(client))
@@ -229,14 +229,19 @@ class trade_bitget():
         client = Client(api_data['api_key'], api_data['api_secret'], api_data['passphrase'], use_server_time=False)
         try:
           pos_data_all = client.mix_get_all_positions(productType='UMCBL')['data']          
-          #print('Pos Data: ', pos_data_all)
-          size = float(pos_data_all[0]['total'])    
-          direction = pos_data_all[0]['holdSide']
-          pos_size = size if direction == 'long' else -size          
+          positions = max(len(pos_data_all), 1)
+          print('Pos Data: ', pos_data_all, positions)
+          for pos_nb in range(positions):
+            pos_size = 0.0
+            if asset in pos_data_all[pos_nb]['symbol']: # correct asset
+              size = float(pos_data_all[0]['total'])    
+              direction = pos_data_all[0]['holdSide']
+              pos_size = size if direction == 'long' else -size          
         except:
           pos_size = 0.0
         return pos_size
-  
+
+      
     @anvil.server.callable
     def get_price_btc_bitget(self):   
         symbol = 'BTCUSDT_UMCBL'

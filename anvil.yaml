@@ -103,6 +103,9 @@ db_schema:
     - admin_ui: {order: 5, width: 200}
       name: okx
       type: bool
+    - admin_ui: {order: 2.5, width: 200}
+      name: take_profit_ratio
+      type: number
     server: full
     title: user_invests
 dependencies: []

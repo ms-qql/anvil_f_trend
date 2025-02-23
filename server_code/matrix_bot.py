@@ -51,7 +51,7 @@ def trigger_close_trade(exchange_list, asset, user, direction):
   #print(f'Close for {user}')
   create_close_trade_signal(exchange_list, asset, user, direction)
   datatable.update_user_trade_status_table_asset(user, 0, asset)       
-  #auto_execute_orders(exchange_list, user) 
+  auto_execute_orders(exchange_list, user) 
   #datatable.delete_tradeexecution_table()
   return
 
@@ -62,7 +62,7 @@ def trigger_open_trade(exchange_list, asset, user, direction):
     invest_ratio = datatable.read_invest_ratio_long(user) # Read user specific invest ratios for longs  
   print(f'Open {direction} for {user} with invest ratio {invest_ratio}')    
   create_open_trade_signal(exchange_list, asset, user, direction, invest_ratio)    
-  #auto_execute_orders(exchange_list, user) 
+  auto_execute_orders(exchange_list, user) 
   #datatable.delete_tradeexecution_table() 
   if direction == 'short':
     datatable.update_user_trade_status_table_asset(user, -1, asset)  # Store as short trade  
@@ -71,14 +71,14 @@ def trigger_open_trade(exchange_list, asset, user, direction):
   return
 
 def trigger_take_profit(exchange_list, asset, user, direction):
-  take_profit_ratio = 0.5 # % of investment take as profit
+  take_profit_ratio = datatable.read_take_profit_ratio(user) #0.5 # % of investment take as profit
   if direction == 'short':
-    invest_ratio = datatable.read_invest_ratio_short(user) * take_profit_ratio # Read user specific invest ratios for shorts  
+    invest_ratio = datatable.read_invest_ratio_long(user) * take_profit_ratio # Read user specific invest ratios for shorts  
   else:
-    invest_ratio = datatable.read_invest_ratio_long(user) * take_profit_ratio # Read user specific invest ratios for longs  
+    invest_ratio = datatable.read_invest_ratio_short(user) * take_profit_ratio # Read user specific invest ratios for longs  
   print(f'Open {direction} for {user} with invest ratio {invest_ratio}')    
   create_open_trade_signal(exchange_list, asset, user, direction, invest_ratio)    
-  #auto_execute_orders(exchange_list, user) 
+  auto_execute_orders(exchange_list, user) 
   #datatable.delete_tradeexecution_table() 
   if direction == 'short':
     datatable.update_user_trade_status_table_asset(user, -1, asset)  # Store as short trade  

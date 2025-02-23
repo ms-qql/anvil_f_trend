@@ -65,11 +65,20 @@ db_schema:
   trade_status:
     client: none
     columns:
-    - admin_ui: {order: 0, width: 200}
+    - admin_ui: {order: 0, width: 171}
       name: user
       type: string
-    - admin_ui: {order: 1, width: 200}
+    - admin_ui: {order: 1, width: 148}
       name: in_trade_btc
+      type: number
+    - admin_ui: {order: 2, width: 150}
+      name: in_trade_eth
+      type: number
+    - admin_ui: {order: 3, width: 142}
+      name: in_trade_sol
+      type: number
+    - admin_ui: {order: 4, width: 167}
+      name: in_trade_bnb
       type: number
     server: full
     title: trade_status

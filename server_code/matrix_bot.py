@@ -70,6 +70,21 @@ def trigger_open_trade(exchange_list, asset, user, direction):
     datatable.update_user_trade_status_table_asset(user, 1, asset)  # Store as long trade  
   return
 
+def trigger_take_profit(exchange_list, asset, user, direction):
+  take_profit_ratio = 0.5 # % of investment take as profit
+  if direction == 'short':
+    invest_ratio = datatable.read_invest_ratio_short(user) * take_profit_ratio # Read user specific invest ratios for shorts  
+  else:
+    invest_ratio = datatable.read_invest_ratio_long(user) * take_profit_ratio # Read user specific invest ratios for longs  
+  print(f'Open {direction} for {user} with invest ratio {invest_ratio}')    
+  create_open_trade_signal(exchange_list, asset, user, direction, invest_ratio)    
+  #auto_execute_orders(exchange_list, user) 
+  #datatable.delete_tradeexecution_table() 
+  if direction == 'short':
+    datatable.update_user_trade_status_table_asset(user, -1, asset)  # Store as short trade  
+  else:
+    datatable.update_user_trade_status_table_asset(user, 1, asset)  # Store as long trade  
+  return
 
 
 @anvil.server.http_endpoint('/webhook',methods=['POST'])
@@ -79,6 +94,7 @@ def internet_stream(**response):
   start_date = get_start_date() 
   
   action_msg_start_deal = 'start_deal'
+  action_msg_take_profit = 'take_profit'
   action_msg_close_order_market = 'close_order'
   
   bb = anvil.server.request.body.get_bytes()
@@ -103,6 +119,8 @@ def internet_stream(**response):
 
   long_trigger = True if action == action_msg_start_deal and direction == 'long' else False
   short_trigger = True if action == action_msg_start_deal and direction == 'short' else False  
+  take_profit_long_trigger = True if action == action_msg_take_profit and direction == 'short' else False  
+  take_profit_short_trigger = True if action == action_msg_take_profit and direction == 'long' else False    
   close_long_trigger = True if action == action_msg_close_order_market and direction == 'short' else False  
   close_short_trigger = True if action == action_msg_close_order_market and direction == 'long' else False   
   print(f'Long trigger: {long_trigger}, short trigger: {short_trigger}, close trigger: {close_long_trigger}')
@@ -111,13 +129,13 @@ def internet_stream(**response):
   trade_status = datatable.read_current_trade_status_asset('user1_ms', asset) # Use user 1 for generic sl, TSL adaptation
   print(trade_status)
   
-  if (long_trigger or short_trigger or close_long_trigger or close_short_trigger):    
+  if (long_trigger or short_trigger or close_long_trigger or close_short_trigger or take_profit_long_trigger or take_profit_short_trigger):    
     print(f'New trade with trade status: {trade_status}')
     for user in user_list:
       exchange_list = get_user_exchange_list(user)
       print(f'User: {user} - Exchanges: {exchange_list}')
       
-      if long_trigger == True:
+      if long_trigger:
         print ('Execute Long Trade with Long Trigger = ', long_trigger)
         trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade
         #invest_ratio_long = datatable.read_invest_ratio_long(user) # Read user specific invest ratios for longs
@@ -125,15 +143,28 @@ def internet_stream(**response):
         send_a_message('F-Trend new Long','F-Trend Bot executed new Long!')          
         trigger_open_trade(exchange_list, asset, user, 'long')
       
-      elif short_trigger == True:
+      elif short_trigger:
         print ('Execute Short Trade with Short Trigger = ', short_trigger)
         trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade
-        #invest_ratio_long = datatable.read_invest_ratio_long(user) # Read user specific invest ratios for longs
         # Open new Shorts
         send_a_message('F-Trend new Short','F-Trend Bot executed new Short!')          
-        #trigger_open_trade(exchange_list, asset, user, 'short')
+        #trigger_open_trade(exchange_list, asset, user, 'short')        
         
-      elif close_long_trigger == True: 
+      elif take_profit_long_trigger:
+        print ('Take Profit with Short Trigger = ', take_profit_long_trigger)
+        trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade
+        # Open new Shorts
+        send_a_message('F-Trend Take Profit','F-Trend Bot has taken profit!')          
+        trigger_take_profit(exchange_list, asset, user, 'short')
+        
+      elif take_profit_short_trigger:
+        print ('Take Profit with Long Trigger = ', take_profit_short_trigger)
+        trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade
+        # Open new Shorts
+        send_a_message('F-Trend Take Profit','F-Trend Bot has taken profit!')          
+        #trigger_take_profit(exchange_list, asset, user, 'long')
+      
+      elif close_long_trigger: 
         print ('Close Long Trade with Close Trigger = ', close_long_trigger)       
         trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade   
         #invest_ratio_short = datatable.read_invest_ratio_short(user) # Read user specific invest ratios for longs    
@@ -143,7 +174,7 @@ def internet_stream(**response):
         else:
           print('Close order in wrong direction - no action')          
         
-      elif close_short_trigger == True: 
+      elif close_short_trigger: 
         print ('Close Short Trade with Close Trigger = ', close_short_trigger)       
         trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade   
         #invest_ratio_short = datatable.read_invest_ratio_short(user) # Read user specific invest ratios for longs  

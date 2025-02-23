@@ -50,11 +50,11 @@ def read_current_trade_status_asset(user, asset):
   
 def read_invest_ratio_long(user):
   status = app_tables.user_invests.search(user=user)[0]
-  return status['invest_long'] 
+  return float(status['invest_long'])
   
 def read_invest_ratio_short(user):
   status = app_tables.user_invests.search(user=user)[0]
-  return status['invest_short'] 
+  return float(status['invest_short']) 
 
 def read_sl(asset):
   status = app_tables.risk_mgmt.search(asset=asset)[0]

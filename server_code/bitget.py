@@ -287,13 +287,13 @@ class trade_bitget():
         print('User, symbol, Filter, Type, Side, Qty: ', user, symbol_full, orderTypeOut, sideOut, orderQuant)
         api_data = self.read_api_key_secret_bitget(user)
         client = Client(api_data['api_key'], api_data['api_secret'], api_data['passphrase'], use_server_time=False)
-        #try:
-        order_response = 'Test'          
-        #order_response = client.mix_place_order(symbol=symbol_full, marginCoin="USDT", size=orderQuant, side=sideOut, orderType=orderTypeOut) #, orderPrice=orderPrice, stopLoss=stopLoss, takeProfit=takeProfit)         
-        #except:
-        #  order_response = 'Order cannot be executed'
+        try:
+          #order_response = 'Test'          
+          order_response = client.mix_place_order(symbol=symbol_full, marginCoin="USDT", size=orderQuant, side=sideOut, orderType=orderTypeOut) #, orderPrice=orderPrice, stopLoss=stopLoss, takeProfit=takeProfit)         
+        except:
+          order_response = 'Order cannot be executed'
         return order_response       
-
+ 
     def get_stats_bitget(self, user):
         api_data = self.read_api_key_secret_bitget(user)
         client = Client(api_data['api_key'], api_data['api_secret'], api_data['passphrase'], use_server_time=False)

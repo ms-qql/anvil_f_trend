@@ -52,7 +52,7 @@ def trigger_close_trade(exchange_list, asset, user, direction):
   create_close_trade_signal(exchange_list, asset, user, direction)
   datatable.update_user_trade_status_table_asset(user, 0, asset)       
   auto_execute_orders(exchange_list, user) 
-  #datatable.delete_tradeexecution_table()
+  datatable.delete_tradeexecution_table()
   return
 
 def trigger_open_trade(exchange_list, asset, user, direction):
@@ -63,7 +63,7 @@ def trigger_open_trade(exchange_list, asset, user, direction):
   print(f'Open {direction} for {user} with invest ratio {invest_ratio}')    
   create_open_trade_signal(exchange_list, asset, user, direction, invest_ratio)    
   auto_execute_orders(exchange_list, user) 
-  #datatable.delete_tradeexecution_table() 
+  datatable.delete_tradeexecution_table() 
   if direction == 'short':
     datatable.update_user_trade_status_table_asset(user, -1, asset)  # Store as short trade  
   else:
@@ -79,7 +79,7 @@ def trigger_take_profit(exchange_list, asset, user, direction):
   print(f'Open {direction} for {user} with invest ratio {invest_ratio}')    
   create_open_trade_signal(exchange_list, asset, user, direction, invest_ratio)    
   auto_execute_orders(exchange_list, user) 
-  #datatable.delete_tradeexecution_table() 
+  datatable.delete_tradeexecution_table() 
   if direction == 'short':
     datatable.update_user_trade_status_table_asset(user, -1, asset)  # Store as short trade  
   else:
@@ -138,7 +138,6 @@ def internet_stream(**response):
       if long_trigger:
         print ('Execute Long Trade with Long Trigger = ', long_trigger)
         trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade
-        #invest_ratio_long = datatable.read_invest_ratio_long(user) # Read user specific invest ratios for longs
         # Open new Longs
         send_a_message('F-Trend new Long','F-Trend Bot executed new Long!')          
         trigger_open_trade(exchange_list, asset, user, 'long')
@@ -166,8 +165,7 @@ def internet_stream(**response):
       
       elif close_long_trigger: 
         print ('Close Long Trade with Close Trigger = ', close_long_trigger)       
-        trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade   
-        #invest_ratio_short = datatable.read_invest_ratio_short(user) # Read user specific invest ratios for longs    
+        trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade     
         if trade_status > 0:        
           send_a_message('F-Trend Close','F-Trend Bot closed existing Longs!')              
           trigger_close_trade(exchange_list, asset, user, 'short')          
@@ -177,7 +175,6 @@ def internet_stream(**response):
       elif close_short_trigger: 
         print ('Close Short Trade with Close Trigger = ', close_short_trigger)       
         trade_status = datatable.read_current_trade_status_asset(user, asset) # Check whether already in trade   
-        #invest_ratio_short = datatable.read_invest_ratio_short(user) # Read user specific invest ratios for longs  
         if trade_status < 0:
           send_a_message('F-Trend Close','F-Trend Bot closed existing Shorts!')              
           #trigger_close_trade(exchange_list, asset, user, 'long')  

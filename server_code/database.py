@@ -162,44 +162,6 @@ def get_db_command_add_price(table_name):
 
 # ----------------------------- Read tables -------------------------------------------------------------
 
-'''
-@anvil.server.callable
-def read_table_cloud(table_name): # combined query for all tables
-  # possible selections: oi, funding, ls, liqs, vol, lending, price_spot, price_perp 
-    #print('Selection: ', table_name)
-    with connection:
-        with connection.cursor() as cursor:   
-          if 'f_trend' in table_name.lower(): # trading table
-            if 'btc' in table_name.lower(): # special treatment for btc
-              db_command = SELECT_ALL_ROWS_4H_TRADES    
-            else:    
-              db_command = get_db_command_select_trade('BTC')
-            dict_keys_selection = dict_keys_trades                       
-
-
-          if table_name.lower() == 'btc_4h':            
-            db_command = SELECT_ALL_ROWS_BTC_4H
-            dict_keys_selection = dict_keys_4h     
-          elif table_name.lower() == 'eth_4h':            
-            db_command = SELECT_ALL_ROWS_ETH_4H_TABLE
-            dict_keys_selection = dict_keys_4h                         
-            """elif table_name.lower() == 'f_trend_4h_trades':            
-            db_command = SELECT_ALL_ROWS_4H_TRADES
-            dict_keys_selection = dict_keys_trades     
-            elif table_name.lower() == 'f_trend_4h_trades_eth':            
-            db_command = SELECT_ALL_ROWS_FTREND_4H_TRADES_TABLE_ETH
-            dict_keys_selection = dict_keys_trades   """           
-          else:
-            return []
-          #print(db_command)
-          cursor.execute(db_command)
-          tuples = cursor.fetchall()
-          list_dicts = []
-          for i in range(len(tuples)):
-            list_dicts.append(dict(zip(dict_keys_selection, tuples[i])))
-          #print(list_dicts)
-          return list_dicts  '''
-
   
 @anvil.server.callable
 def read_table_from_date_cloud(table_name, start_date, type='select_date'): # combined query for all tables

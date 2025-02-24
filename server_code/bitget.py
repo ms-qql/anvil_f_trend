@@ -225,17 +225,21 @@ class trade_bitget():
 
     @anvil.server.callable 
     def get_asset_pos_bitget(self, user, asset):
+        asset = asset.upper()
+        asset = asset.replace('PERP', '') # Remove PERP from symbol
+        asset = asset.replace('USDT', '') # Remove USDT from symbol         
         api_data = self.read_api_key_secret_bitget(user)
         client = Client(api_data['api_key'], api_data['api_secret'], api_data['passphrase'], use_server_time=False)
         try:
           pos_data_all = client.mix_get_all_positions(productType='UMCBL')['data']          
           positions = max(len(pos_data_all), 1)
           print('Pos Data: ', pos_data_all, positions)
+          pos_size = 0.0          
           for pos_nb in range(positions):
-            pos_size = 0.0
             if asset in pos_data_all[pos_nb]['symbol']: # correct asset
-              size = float(pos_data_all[0]['total'])    
-              direction = pos_data_all[0]['holdSide']
+              print(f'Asset {asset} selected')              
+              size = float(pos_data_all[pos_nb]['total'])    
+              direction = pos_data_all[pos_nb]['holdSide']
               pos_size = size if direction == 'long' else -size          
         except:
           pos_size = 0.0
